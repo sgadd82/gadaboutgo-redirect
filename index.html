@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Opening app…</title>
+  <!-- If JS is disabled, this meta refresh still tries the app link -->
+  <meta id="mr" http-equiv="refresh" content="0">
+  <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:24px}</style>
+  <script>
+    (function () {
+      // Read plan/billing from the https URL
+      var params = new URLSearchParams(location.search);
+      var plan = params.get('plan') || 'programs';
+      var billing = params.get('billing') || 'monthly';
+
+      // Your app’s custom scheme:
+      var target = 'gadaboutgo://checkout/success?plan=' + encodeURIComponent(plan) +
+                   '&billing=' + encodeURIComponent(billing);
+
+      // Meta refresh fallback
+      var mr = document.getElementById('mr');
+      mr.setAttribute('content', '0;url=' + target);
+
+      // JS redirect (some browsers block instant meta refresh)
+      try { window.location.replace(target); } catch (e) {}
+
+      // Show a clickable fallback after 1s
+      setTimeout(function () {
+        var a = document.getElementById('fallback');
+        a.href = target; a.style.display = 'inline-block';
+      }, 1000);
+    })();
+  </script>
+</head>
+<body>
+  <h1>Opening the app…</h1>
+  <p>If nothing happens, <a id="fallback" style="display:none">tap here</a>.</p>
+</body>
+</html>
